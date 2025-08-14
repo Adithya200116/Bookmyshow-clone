@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Seat for {{ show.movie.title }}</title>
+</head>
+<body>
+    <h1>Book Seats for {{ show.movie.title }}</h1>
+    <h2>{{ show.theatre.name }} - {{ show.show_date }} at {{ show.show_time }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <ul style="list-style: none;">
+            {% for seat in seats %}
+                <li>
+                    <label>
+                        <input type="radio" name="seat_id" value="{{ seat.id }}" {% if seat.is_booked %}disabled{% endif %}>
+                        Seat {{ seat.seat_number }} - {% if seat.is_booked %}❌ Booked{% else %}✅ Available{% endif %}
+                    </label>
+                </li>
+            {% endfor %}
+        </ul>
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <a href="/">← Back to Home</a>
+</body>
+</html>

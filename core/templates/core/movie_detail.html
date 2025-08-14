@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }} - Details</title>
+</head>
+<body>
+    <h1>{{ movie.title }}</h1>
+    <img src="{{ movie.poster.url }}" width="200" alt="Poster">
+    <p><strong>Genre:</strong> {{ movie.genre }}</p>
+    <p><strong>Description:</strong> {{ movie.description }}</p>
+
+    <h2>Available Showtimes</h2>
+    <ul>
+        {% for show in shows %}
+            <li>
+                {{ show.theatre.name }} - {{ show.show_date }} at {{ show.show_time }} - ₹{{ show.price }}
+                <a href="{% url 'book_seat' show.id %}">Book Now</a>
+            </li>
+        {% empty %}
+            <li>No shows available.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">← Back to Home</a>
+</body>
+</html>
